@@ -1,0 +1,87 @@
+# Task 1 — Credit Scoring Model
+
+Predict whether a loan applicant will **default** using classical ML algorithms.
+
+## 📋 Overview
+| Item | Detail |
+|---|---|
+| Task type | Binary classification |
+| Dataset | Synthetic (1000 applicants) |
+| Models | Logistic Regression, Decision Tree, Random Forest |
+| Best accuracy | ~86.5% (Random Forest) |
+| Best AUC | ~0.935 (Random Forest) |
+
+## 📁 Project Structure
+```
+task1_credit_scoring/
+├── model.py          ← Training, evaluation, and visualisation
+├── app.html          ← Interactive web dashboard (open in browser)
+├── requirements.txt  ← Python dependencies
+├── outputs/          ← Auto-created: dashboard PNG saved here
+└── README.md
+```
+
+## 🚀 Quick Start
+
+### 1. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Run the model
+```bash
+python model.py
+```
+This will:
+- Generate 1000 synthetic loan applicants
+- Train 3 ML models
+- Print accuracy, F1, AUC for each
+- Save `outputs/credit_scoring_dashboard.png`
+
+### 3. Open the web app
+```
+Simply open app.html in any browser — no server needed!
+```
+
+## 📊 Features Used
+| Feature | Description |
+|---|---|
+| `age` | Applicant age (21–65) |
+| `monthly_income` | Monthly income in ₹ |
+| `loan_amount` | Requested loan amount |
+| `existing_debts` | Current outstanding debts |
+| `months_employed` | Job stability indicator |
+| `missed_payments` | Number of past missed EMIs |
+| `credit_utilization` | Credit card usage ratio (0–1) |
+| `employment_type` | Salaried / Self-Employed / Unemployed |
+| `education` | High School / Graduate / Post-Graduate |
+| `loan_purpose` | Home / Car / Education / Personal / Business |
+
+## 📈 Evaluation Metrics
+- **Accuracy** — Overall correct predictions
+- **Precision** — Of predicted defaulters, how many truly defaulted
+- **Recall** — Of all true defaulters, how many we caught
+- **F1-Score** — Harmonic mean of precision and recall
+- **ROC-AUC** — Model's ability to distinguish classes (1.0 = perfect)
+
+## 🌐 Web App Features
+- Live risk prediction form with sliders
+- Approve / Review / Decline verdict
+- Risk factor breakdown with progress bars
+- All 3 model votes side by side
+- Decision path visualisation
+- Model dashboard with ROC curves and confusion matrix
+- Data explorer with 4 EDA charts
+
+## 🔧 To Use Real Data
+Replace `generate_credit_data()` with your own CSV:
+```python
+df = pd.read_csv("your_credit_data.csv")
+```
+Ensure column names match or update `preprocess()` accordingly.
+
+## 📚 Key Concepts
+- **Random Forest** wins because it averages 100 trees, reducing variance
+- **Feature scaling** is critical for Logistic Regression but not for tree models
+- **Stratified split** ensures both classes appear proportionally in train/test
+- **ROC-AUC** is preferred over accuracy for imbalanced datasets
